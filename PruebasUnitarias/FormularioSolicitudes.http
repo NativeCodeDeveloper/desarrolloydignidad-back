@@ -1,0 +1,99 @@
+### POST insertar nuevo formulario de solicitud
+POST http://localhost:3001/solicitud/insertarFormulario
+Content-Type: application/json
+
+{
+  "nombre": "JAVIERA",
+  "apellidos": "RODRIGUEZ",
+  "rut": "19876542",
+  "telefono": "+56983214477",
+  "correo": "francisca.morales@example.com",
+  "fechaNacimiento": "1991-04-18",
+  "disponibilidadPaciente" : "cualquier dia",
+  "motivoConsulta": "Dolor mandibular recurrente y sensibilidad dental al frio.",
+  "contactoEmergencia": "999999999",
+  "modalidadAtencion": "Online",
+  "convenio": "SIN CONVENIO",
+  "otraPersona": "Juliana",
+  "parentesco": "Madre",
+  "direccion": "las condes chile",
+  "comoNosEncontro": "Busqueda en Google"
+}
+
+
+### GET seleccionar todos los formularios
+GET http://localhost:3001/solicitud/seleccionarTodosLosFormularios
+Content-Type: application/json
+
+
+### POST seleccionar formulario especifico
+POST http://localhost:3001/solicitud/seleccionarFormularioEspecifico
+Content-Type: application/json
+
+{
+  "id_formulario": 18
+}
+
+
+### POST cambiar estado del formulario
+POST http://localhost:3001/solicitud/cambiarEstadoFormulario
+Content-Type: application/json
+
+{
+  "id_formulario": 3,
+  "estadoSolicitud": "Asignado"
+}
+
+
+### POST cambiar profesional asignado
+# Ajustado para probar la asignacion real antes de consultar por profesional.
+POST http://localhost:3001/solicitud/cambiarProfesionalAsignado
+Content-Type: application/json
+
+{
+  "id_formulario": 18,
+  "profesionalAsignado": "HOUSE"
+}
+
+
+### POST borrado logico del formulario
+POST http://localhost:3001/solicitud/borradoLogicoFormulario
+Content-Type: application/json
+
+{
+  "id_formulario": 3
+}
+
+
+
+### POST seleccionar formularios por profesional asignado
+POST http://localhost:3001/solicitud/profesional
+Content-Type: application/json
+
+{
+  "profesionalAsignado": "HOUSE"
+}
+
+
+
+### POST seleccionar formularios por rango de fechas
+POST http://localhost:3001/solicitud/fechas
+Content-Type: application/json
+
+{
+  "fechaConsultaInicio": "2026-05-31 12:44:39",
+  "fechaConsultaFinal": "2026-05-31 12:44:39"
+}
+
+
+
+### POST seleccionar formularios por estado
+POST http://localhost:3001/solicitud/estado
+Content-Type: application/json
+
+{
+  "estadoSolicitud": "Asignado"
+}
+
+
+
